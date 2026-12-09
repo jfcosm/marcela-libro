@@ -3,7 +3,7 @@
     "bookTitle": "Marcela",
     "author": "Noelle",
     "createdAt": "2026-12-05T18:29:57.174Z",
-    "updatedAt": "2026-12-06T12:57:03.665Z",
+    "updatedAt": "2026-12-09T16:12:54.401Z",
     "model": "gemini-3.1-flash-lite-preview"
   },
   "pages": [
@@ -370,7 +370,7 @@
       "croppedPhoto": "photos/pages/IMG_2026_right.jpg",
       "side": "right",
       "printedPageNumber": null,
-      "printedText": "CAPÍTULO 3 - NO SOY HONORINA\n\n1. LA VOZ QUE ROMPIÓ EL SILENCIO\n\nEN UN RINCÓN DE AQUEL HOSPITAL,\nUNA MUJER ME MIRÓ SIN IGUAL..\nNO ERA UN DELIRIO, NI ERA FICCIÓN,\nSU ALMA TEMBLABA DE REVELACIÓN.\n\n“ESTOY VIVA”, ME DIJO BAJITO,\nCON TONO DE RUEGO, DE CIELO MARCHITO.\n“SOY MARCELA, LA MISMA QUE FUE\nBORRADA DEL MUNDO... Y NADIE LO VE”.\n\n2. LA IDENTIDAD ROBADA\n\n“ME DIERON SU NOMBRE COMO DISFRAZ,\nME QUITARON EL MÍO SIN MIRAR ATRÁS.\nME LLAMARON HONORINA, ESA NO SOY,\nPERO NADIE ESCUCHA LO QUE HOY DOY”.\n\n“UNA FAMILIA EXTRAÑA ME ENCERRÓ,\nME TRATABAN COMO SI FUERA UN ERROR.\nTENÍA UN HERMANO QUE NO ERA DE MÍ,\nDECÍAN ‘ES TUYO’, PERO YO NO LO SENTÍ”.",
+      "printedText": "Capítulo 3 - No soy Honorina\n\n1. La voz que rompió el silencio\n\nEn un rincón de aquel hospital,\nuna mujer me miró sin igual..\nNo era un delirio, ni era ficción,\nsu alma temblaba de revelación.\n\n“Estoy viva”, me dijo bajito,\ncon tono de ruego, de cielo marchito.\n“Soy Marcela, la misma que fue\nborrada del mundo... Y nadie lo ve”.\n\n2. La identidad robada\n\n“Me dieron su nombre como disfraz,\nme quitaron el mío sin mirar atrás.\nMe llamaron Honorina, esa no soy,\npero nadie escucha lo que hoy doy”.\n\n“Una familia extraña me encerró,\nme trataban como si fuera un error.\nTenía un hermano que no era de mí,\ndecían ‘es tuyo’, pero yo no lo sentí”.",
       "hasHandwrittenNotes": false,
       "handwrittenNotes": [],
       "status": "pendiente",
@@ -380,6 +380,11 @@
           "timestamp": "2026-12-05T19:08:02.398Z",
           "action": "ocr_inicial",
           "summary": "Extracción automática inicial (gemini-3.5-flash-lite)"
+        },
+        {
+          "timestamp": "2026-12-09T16:12:54.401Z",
+          "action": "edicion_web",
+          "summary": "Actualizado: texto impreso"
         }
       ]
     },
