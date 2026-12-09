@@ -12,6 +12,7 @@ import {
   CaseLower,
   CaseSensitive,
   Undo2,
+  Check,
 } from 'lucide-react';
 import { CONFIDENCE_MAP, STATUS_MAP, STATUS_OPTIONS } from '../lib/api.js';
 import {
@@ -177,15 +178,49 @@ export default function PageEditor({
             />
           </label>
 
+          <button
+            type="button"
+            aria-pressed={page.status === 'aprobada'}
+            onClick={() =>
+              onChange({
+                status: page.status === 'aprobada' ? 'pendiente' : 'aprobada',
+              })
+            }
+            title={
+              page.status === 'aprobada'
+                ? 'Página aprobada (clic para volver a pendiente)'
+                : 'Marcar esta página como aprobada en un clic'
+            }
+            className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition focus:outline-none focus:ring-2 focus:ring-emerald-600/25 ${
+              page.status === 'aprobada'
+                ? 'border-emerald-700 bg-emerald-600 text-white shadow-xs hover:bg-emerald-700'
+                : 'border-emerald-300 bg-emerald-50 text-emerald-800 hover:border-emerald-400 hover:bg-emerald-100'
+            }`}
+          >
+            <Check className="h-3.5 w-3.5" />
+            {page.status === 'aprobada' ? 'Aprobada' : 'Aprobar'}
+          </button>
+
           <label className="flex items-center gap-1.5 text-xs text-stone-600">
-            <span className="sr-only">Estado de revisión</span>
+            <span className="sr-only">Otros estados de revisión</span>
             <select
-              value={page.status}
-              onChange={(e) => onChange({ status: e.target.value })}
-              aria-label="Estado de revisión de la página"
-              className={`rounded-lg border px-2.5 py-1 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-600/20 ${statusInfo.badgeClass}`}
+              value={page.status === 'aprobada' ? '' : page.status}
+              onChange={(e) => {
+                if (e.target.value) onChange({ status: e.target.value });
+              }}
+              aria-label="Cambiar estado de revisión de la página"
+              className={`rounded-lg border px-2 py-1 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-600/20 ${
+                page.status === 'aprobada'
+                  ? 'border-stone-200 bg-white text-stone-500'
+                  : statusInfo.badgeClass
+              }`}
             >
-              {STATUS_OPTIONS.map((opt) => (
+              {page.status === 'aprobada' && (
+                <option value="" disabled>
+                  Cambiar estado…
+                </option>
+              )}
+              {STATUS_OPTIONS.filter((opt) => opt.value !== 'aprobada').map((opt) => (
                 <option key={opt.value} value={opt.value}>
                   {opt.label}
                 </option>
