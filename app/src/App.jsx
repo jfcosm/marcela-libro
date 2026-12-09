@@ -7,8 +7,19 @@ import {
   Download,
   PenTool,
   RefreshCw,
+  Cloud,
+  HardDrive,
+  Save,
+  FileJson,
+  X,
 } from 'lucide-react';
 import { fetchBook, reorderPagesApi, savePagePatch } from './lib/api.js';
+import {
+  downloadHandwrittenReportMd,
+  downloadJsonBackup,
+  downloadManuscriptMd,
+  downloadManuscriptTxt,
+} from './lib/export.js';
 import Sidebar from './components/Sidebar.jsx';
 import ImageViewer from './components/ImageViewer.jsx';
 import PageEditor from './components/PageEditor.jsx';
@@ -16,7 +27,11 @@ import PageEditor from './components/PageEditor.jsx';
 export default function App() {
   const [meta, setMeta] = useState({ bookTitle: 'Marcela', author: 'Noelle' });
   const [pages, setPages] = useState([]);
-  const [stats, setStats] = useState({ totalRawPhotos: 0, processedPhotos: 0 });
+  const [stats, setStats] = useState({ totalRawPhotos: 0, processedPages: 0 });
+  const [storageMode, setStorageMode] = useState('github'); // 'github' | 'local_server' | 'browser'
+  const [repoName, setRepoName] = useState('jfcosm/marcela-libro');
+  const [showBrowserBanner, setShowBrowserBanner] = useState(true);
+
   const [selectedId, setSelectedId] = useState(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(null);
@@ -33,6 +48,21 @@ export default function App() {
 
   const pendingPatchRef = useRef(null); // { pageId, payload }
   const saveTimerRef = useRef(null);
+  const pagesRef = useRef(pages);
+  const metaRef = useRef(meta);
+  const storageModeRef = useRef(storageMode);
+
+  useEffect(() => {
+    pagesRef.current = pages;
+  }, [pages]);
+
+  useEffect(() => {
+    metaRef.current = meta;
+  }, [meta]);
+
+  useEffect(() => {
+    storageModeRef.current = storageMode;
+  }, [storageMode]);
 
   const loadData = useCallback(async () => {
     try {
@@ -42,6 +72,9 @@ export default function App() {
       setMeta(data.meta || { bookTitle: 'Marcela', author: 'Noelle' });
       setPages(data.pages || []);
       setStats(data.stats || {});
+      setStorageMode(data.storageMode || 'browser');
+      if (data.repo) setRepoName(data.repo);
+      if (data.meta?.updatedAt) setLastSavedAt(data.meta.updatedAt);
       setSelectedId((prev) => {
         if (prev && data.pages.some((p) => p.id === prev)) return prev;
         return data.pages[0]?.id ?? null;
@@ -72,14 +105,25 @@ export default function App() {
     try {
       const { page: savedPage, updatedAt } = await savePagePatch(
         pending.pageId,
-        pending.payload
+        pending.payload,
+        {
+          storageMode: storageModeRef.current,
+          allPages: pagesRef.current,
+          meta: metaRef.current,
+        }
       );
-      setPages((prev) =>
-        prev.map((p) => (p.id === savedPage.id ? { ...p, changeLog: savedPage.changeLog } : p))
-      );
+      if (savedPage) {
+        setPages((prev) =>
+          prev.map((p) =>
+            p.id === savedPage.id ? { ...p, changeLog: savedPage.changeLog } : p
+          )
+        );
+      }
       setLastSavedAt(updatedAt || new Date().toISOString());
       setSaveState(pendingPatchRef.current ? 'dirty' : 'saved');
     } catch (err) {
+      // Restaurar el patch pendiente para poder reintentar
+      pendingPatchRef.current = pending;
       setSaveState('error');
       setSaveError(err.message);
     }
@@ -118,9 +162,6 @@ export default function App() {
     });
   }, [pages, filterMode, statusFilter, searchQuery]);
 
-  const canReorder =
-    filterMode === 'all' && statusFilter === 'all' && searchQuery.trim() === '';
-
   const selectedPage = useMemo(
     () => pages.find((p) => p.id === selectedId) || null,
     [pages, selectedId]
@@ -154,15 +195,16 @@ export default function App() {
 
     setSaveState('dirty');
     if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+    // Debounce más amplio en modo GitHub para agrupar ediciones en un solo commit
+    const delayMs = storageModeRef.current === 'github' ? 1800 : 650;
     saveTimerRef.current = setTimeout(() => {
       flushPendingSave();
-    }, 650);
+    }, delayMs);
   }
 
   async function handleReorderByIds(orderedIds) {
     await flushPendingSave();
-    // Actualización optimista local
-    const byId = new Map(pages.map((p) => [p.id, p]));
+    const byId = new Map(pagesRef.current.map((p) => [p.id, p]));
     const optimistic = orderedIds
       .map((id, i) => {
         const p = byId.get(id);
@@ -172,8 +214,13 @@ export default function App() {
     setPages(optimistic);
 
     setSaveState('saving');
+    setSaveError(null);
     try {
-      const { pages: serverPages, updatedAt } = await reorderPagesApi(orderedIds);
+      const { pages: serverPages, updatedAt } = await reorderPagesApi(orderedIds, {
+        storageMode: storageModeRef.current,
+        allPages: pagesRef.current,
+        meta: metaRef.current,
+      });
       setPages(serverPages);
       setLastSavedAt(updatedAt);
       setSaveState('saved');
@@ -184,30 +231,17 @@ export default function App() {
     }
   }
 
-  function handleMovePage(pageId, direction) {
-    const ids = pages.map((p) => p.id);
-    const idx = ids.indexOf(pageId);
-    const targetIdx = idx + direction;
-    if (idx === -1 || targetIdx < 0 || targetIdx >= ids.length) return;
-    const nextIds = [...ids];
-    [nextIds[idx], nextIds[targetIdx]] = [nextIds[targetIdx], nextIds[idx]];
-    handleReorderByIds(nextIds);
-  }
-
   const summary = useMemo(() => {
     const handwritten = pages.filter((p) => p.hasHandwrittenNotes).length;
     const approved = pages.filter((p) => p.status === 'aprobada').length;
-    const reviewed = pages.filter(
-      (p) => p.status === 'revisada' || p.status === 'aprobada'
-    ).length;
     const processedSheets = new Set(pages.map((p) => p.sourcePhoto)).size;
-    return { handwritten, approved, reviewed, processedSheets };
+    return { handwritten, approved, processedSheets };
   }, [pages]);
 
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-[#FAF8F5] text-stone-900">
       {/* Barra superior */}
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 bg-white px-4 py-2.5 shadow-2xs">
+      <header className="flex flex-wrap items-center justify-between gap-2.5 border-b border-stone-200 bg-white px-4 py-2.5 shadow-2xs">
         <div className="flex items-center gap-3">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-stone-900 text-amber-400 shadow-xs">
             <BookOpen className="h-5 w-5" />
@@ -220,9 +254,26 @@ export default function App() {
               <span className="text-xs font-medium text-stone-500">
                 de {meta.author || 'Noelle'}
               </span>
+              {storageMode === 'github' ? (
+                <span
+                  title={`Guardado en la nube directo en ${repoName} (data/marcela.json)`}
+                  className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-800"
+                >
+                  <Cloud className="h-3 w-3" />
+                  GitHub
+                </span>
+              ) : storageMode === 'browser' ? (
+                <span
+                  title="Los cambios se guardan en este navegador. Configura GITHUB_TOKEN en Vercel para sincronizar con GitHub."
+                  className="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-900"
+                >
+                  <HardDrive className="h-3 w-3" />
+                  Navegador
+                </span>
+              ) : null}
             </div>
             <p className="text-[11px] text-stone-500">
-              {pages.length} páginas ({summary.processedSheets}/{stats.totalRawPhotos || 0} hojas) ·{' '}
+              {pages.length} páginas ({summary.processedSheets}/{stats.totalRawPhotos || summary.processedSheets} hojas) ·{' '}
               <span className="font-semibold text-amber-800">
                 {summary.handwritten} con notas a mano
               </span>{' '}
@@ -232,7 +283,7 @@ export default function App() {
         </div>
 
         {/* Estado de guardado y exportación */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
           {/* Indicador de guardado */}
           <div
             role="status"
@@ -252,13 +303,15 @@ export default function App() {
             {saveState === 'dirty' && <span className="h-2 w-2 rounded-full bg-amber-500" />}
             {saveState === 'error' && <AlertCircle className="h-3.5 w-3.5" />}
             <span>
-              {saveState === 'saved' && 'Guardado'}
-              {saveState === 'saving' && 'Guardando…'}
-              {saveState === 'dirty' && 'Cambios pendientes…'}
+              {saveState === 'saved' &&
+                (storageMode === 'github' ? 'Guardado en GitHub' : 'Guardado')}
+              {saveState === 'saving' &&
+                (storageMode === 'github' ? 'Guardando en GitHub…' : 'Guardando…')}
+              {saveState === 'dirty' && 'Sin guardar…'}
               {saveState === 'error' && (saveError || 'Error al guardar')}
             </span>
             {saveState === 'saved' && lastSavedAt && (
-              <span className="hidden text-[10px] text-emerald-700/80 md:inline">
+              <span className="hidden text-[10px] text-emerald-700/80 xl:inline">
                 {new Date(lastSavedAt).toLocaleTimeString('es-CL', {
                   hour: '2-digit',
                   minute: '2-digit',
@@ -267,44 +320,89 @@ export default function App() {
             )}
           </div>
 
+          {(saveState === 'dirty' || saveState === 'error') && (
+            <button
+              type="button"
+              onClick={flushPendingSave}
+              className="inline-flex items-center gap-1 rounded-lg bg-stone-900 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-stone-800"
+            >
+              <Save className="h-3.5 w-3.5" />
+              Guardar ahora
+            </button>
+          )}
+
           <button
             type="button"
             onClick={loadData}
-            title="Recargar datos desde disco"
+            title="Recargar datos más recientes"
             className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-50"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Recargar
           </button>
 
-          <div className="h-5 w-px bg-stone-200" />
+          <div className="mx-0.5 h-5 w-px bg-stone-200" />
 
-          <a
-            href="/api/export/manuscript?format=md"
-            download="marcela-manuscrito.md"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-800 hover:bg-stone-50"
+          <button
+            type="button"
+            onClick={() => downloadManuscriptMd(meta, pages)}
+            disabled={pages.length === 0}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-800 hover:bg-stone-50 disabled:opacity-40"
           >
             <Download className="h-3.5 w-3.5" />
             Manuscrito .md
-          </a>
-          <a
-            href="/api/export/manuscript?format=txt"
-            download="marcela-manuscrito.txt"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-800 hover:bg-stone-50"
+          </button>
+          <button
+            type="button"
+            onClick={() => downloadManuscriptTxt(meta, pages)}
+            disabled={pages.length === 0}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-800 hover:bg-stone-50 disabled:opacity-40"
           >
             <Download className="h-3.5 w-3.5" />
             .txt
-          </a>
-          <a
-            href="/api/export/notes"
-            download="marcela-notas-y-editorial.md"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-amber-700/20 bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-700"
+          </button>
+          <button
+            type="button"
+            onClick={() => downloadJsonBackup(meta, pages)}
+            disabled={pages.length === 0}
+            title="Descargar copia de seguridad completa marcela.json"
+            className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-white px-2 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-50 disabled:opacity-40"
+          >
+            <FileJson className="h-3.5 w-3.5" />
+            JSON
+          </button>
+          <button
+            type="button"
+            onClick={() => downloadHandwrittenReportMd(meta, pages)}
+            disabled={pages.length === 0}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-amber-700/20 bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-700 disabled:opacity-40"
           >
             <PenTool className="h-3.5 w-3.5" />
             Exportar notas a mano
-          </a>
+          </button>
         </div>
       </header>
+
+      {/* Aviso discreto cuando aún no se configura GITHUB_TOKEN en Vercel */}
+      {!loading && !loadError && storageMode === 'browser' && showBrowserBanner && (
+        <div className="flex items-center justify-between gap-3 border-b border-amber-200 bg-amber-50/90 px-4 py-1.5 text-xs text-amber-950">
+          <p>
+            <strong>Guardado temporal en este navegador:</strong> para que cada edición se guarde
+            directamente en <code className="rounded bg-amber-100 px-1 font-mono">data/marcela.json</code> de
+            tu repo en GitHub (y se sincronice entre dispositivos), agrega la variable{' '}
+            <code className="rounded bg-amber-100 px-1 font-mono">GITHUB_TOKEN</code> en Vercel →
+            Settings → Environment Variables.
+          </p>
+          <button
+            type="button"
+            onClick={() => setShowBrowserBanner(false)}
+            aria-label="Cerrar aviso"
+            className="rounded p-0.5 text-amber-800 hover:bg-amber-200/60"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      )}
 
       {/* Contenido principal */}
       {loading ? (
@@ -328,10 +426,10 @@ export default function App() {
         <div className="flex flex-1 flex-col items-center justify-center gap-2 p-8 text-center">
           <BookOpen className="h-10 w-10 text-stone-400" />
           <h2 className="text-base font-semibold text-stone-800">
-            Aún no hay páginas procesadas en data/marcela.json
+            Aún no hay páginas cargadas
           </h2>
           <p className="max-w-md text-sm text-stone-500">
-            Ejecuta <code className="rounded bg-stone-200 px-1.5 py-0.5 font-mono text-xs">npm run process:test</code> para procesar las primeras 3 fotos y luego pulsa Recargar.
+            Verifica que <code className="rounded bg-stone-200 px-1.5 py-0.5 font-mono text-xs">data/marcela.json</code> exista en el repositorio.
           </p>
         </div>
       ) : (
