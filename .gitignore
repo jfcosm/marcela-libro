@@ -1,0 +1,16 @@
+# Variables de entorno (contiene API keys)
+.env
+
+# Dependencias y builds
+node_modules/
+app/node_modules/
+app/dist/
+
+# Archivos de sistema
+.DS_Store
+*.log
+
+# Imágenes generadas y respaldos locales (opcional desactivar si se quiere versionar)
+photos/full/
+photos/pages/
+data/backups/

@@ -1,0 +1,22 @@
+{
+  "name": "libro-marcela-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Herramienta local para digitalizar, revisar y editar el libro 'Marcela' de Noelle",
+  "scripts": {
+    "convert:heic": "node scripts/convert_heic.mjs",
+    "process": "node scripts/process_photos.mjs",
+    "process:test": "node scripts/process_photos.mjs --limit 3",
+    "server": "node app/server.mjs",
+    "app:build": "npm --prefix app run build",
+    "app:dev": "npm --prefix app run dev",
+    "start": "node app/server.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "sharp": "^0.33.5"
+  }
+}
