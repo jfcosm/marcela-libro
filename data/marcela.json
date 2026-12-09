@@ -3,7 +3,7 @@
     "bookTitle": "Marcela",
     "author": "Noelle",
     "createdAt": "2026-12-05T18:29:57.174Z",
-    "updatedAt": "2026-12-09T16:12:54.401Z",
+    "updatedAt": "2026-12-09T17:24:25.866Z",
     "model": "gemini-3.1-flash-lite-preview"
   },
   "pages": [
@@ -373,7 +373,7 @@
       "printedText": "Capítulo 3 - No soy Honorina\n\n1. La voz que rompió el silencio\n\nEn un rincón de aquel hospital,\nuna mujer me miró sin igual..\nNo era un delirio, ni era ficción,\nsu alma temblaba de revelación.\n\n“Estoy viva”, me dijo bajito,\ncon tono de ruego, de cielo marchito.\n“Soy Marcela, la misma que fue\nborrada del mundo... Y nadie lo ve”.\n\n2. La identidad robada\n\n“Me dieron su nombre como disfraz,\nme quitaron el mío sin mirar atrás.\nMe llamaron Honorina, esa no soy,\npero nadie escucha lo que hoy doy”.\n\n“Una familia extraña me encerró,\nme trataban como si fuera un error.\nTenía un hermano que no era de mí,\ndecían ‘es tuyo’, pero yo no lo sentí”.",
       "hasHandwrittenNotes": false,
       "handwrittenNotes": [],
-      "status": "pendiente",
+      "status": "aprobada",
       "editorialNotes": "",
       "changeLog": [
         {
@@ -385,6 +385,11 @@
           "timestamp": "2026-12-09T16:12:54.401Z",
           "action": "edicion_web",
           "summary": "Actualizado: texto impreso"
+        },
+        {
+          "timestamp": "2026-12-09T17:24:25.865Z",
+          "action": "edicion_web",
+          "summary": "Actualizado: estado (pendiente -> aprobada)"
         }
       ]
     },
