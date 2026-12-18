@@ -3,7 +3,7 @@
     "bookTitle": "Marcela",
     "author": "Noelle",
     "createdAt": "2026-12-05T18:29:57.174Z",
-    "updatedAt": "2026-12-18T22:48:04.122Z",
+    "updatedAt": "2026-12-18T22:48:10.676Z",
     "model": "gemini-3.1-flash-lite-preview"
   },
   "pages": [
@@ -432,7 +432,7 @@
       "croppedPhoto": "photos/pages/IMG_2027_right.jpg",
       "side": "right",
       "printedPageNumber": null,
-      "printedText": "EPÍLOGO - SOY LA QUE RESISTIÓ\n\nNO SOY LA SOMBRA QUE ELLOS INVENTARON,\nNI LA MENTIRA QUE TANTOS CALLARON.\nSOY LA MUJER QUE EL DOLOR NO QUEBRÓ,\nLA MADRE QUE EL MUNDO ABANDONÓ.\n\nSOY LA QUE HUYÓ DEL ENCIERRO CRUEL,\nLA QUE GUARDÓ SU NOMBRE COMO LAUREL.\nY AUNQUE ME LLAMEN POR LO QUE NO FUI,\nYO SÉ QUIÉN SOY... Y TÚ CREÍSTE EN MÍ.",
+      "printedText": "Epílogo - Soy la que resistió\n\nNo soy la sombra que ellos inventaron,\nni la mentira que tantos callaron.\nSoy la mujer que el dolor no quebró,\nla madre que el mundo abandonó.\n\nSoy la que huyó del encierro cruel,\nla que guardó su nombre como laurel.\nY aunque me llamen por lo que no fui,\nyo sé quién soy... Y tú creíste en mí.",
       "hasHandwrittenNotes": false,
       "handwrittenNotes": [],
       "status": "pendiente",
@@ -442,6 +442,11 @@
           "timestamp": "2026-12-05T19:08:12.324Z",
           "action": "ocr_inicial",
           "summary": "Extracción automática inicial (gemini-3.5-flash-lite)"
+        },
+        {
+          "timestamp": "2026-12-18T22:48:10.676Z",
+          "action": "edicion_web",
+          "summary": "Actualizado: texto impreso"
         }
       ]
     },
