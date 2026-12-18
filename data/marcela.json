@@ -3,7 +3,7 @@
     "bookTitle": "Marcela",
     "author": "Noelle",
     "createdAt": "2026-12-05T18:29:57.174Z",
-    "updatedAt": "2026-12-18T22:48:10.676Z",
+    "updatedAt": "2026-12-18T22:48:12.744Z",
     "model": "gemini-3.1-flash-lite-preview"
   },
   "pages": [
@@ -435,7 +435,7 @@
       "printedText": "Epílogo - Soy la que resistió\n\nNo soy la sombra que ellos inventaron,\nni la mentira que tantos callaron.\nSoy la mujer que el dolor no quebró,\nla madre que el mundo abandonó.\n\nSoy la que huyó del encierro cruel,\nla que guardó su nombre como laurel.\nY aunque me llamen por lo que no fui,\nyo sé quién soy... Y tú creíste en mí.",
       "hasHandwrittenNotes": false,
       "handwrittenNotes": [],
-      "status": "pendiente",
+      "status": "aprobada",
       "editorialNotes": "",
       "changeLog": [
         {
@@ -447,6 +447,11 @@
           "timestamp": "2026-12-18T22:48:10.676Z",
           "action": "edicion_web",
           "summary": "Actualizado: texto impreso"
+        },
+        {
+          "timestamp": "2026-12-18T22:48:12.744Z",
+          "action": "edicion_web",
+          "summary": "Actualizado: estado (pendiente -> aprobada)"
         }
       ]
     },
