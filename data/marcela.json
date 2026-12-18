@@ -3,7 +3,7 @@
     "bookTitle": "Marcela",
     "author": "Noelle",
     "createdAt": "2026-12-05T18:29:57.174Z",
-    "updatedAt": "2026-12-18T22:47:57.391Z",
+    "updatedAt": "2026-12-18T22:48:04.122Z",
     "model": "gemini-3.1-flash-lite-preview"
   },
   "pages": [
@@ -404,7 +404,7 @@
       "printedText": "3. Cautiva entre bestias y miedo\n\n“Me tuvieron con cabras, con suciedad,\nen un cuchitril sin amor, sin piedad.\nComía lo que daban, dormía en el suelo,\nmi voz se apagaba, se nublaba el cielo”.\n\n“Esa familia me tuvo atrapada,\ncomo una sombra mal recordada.\nQuerían borrarme de mi ser,\npero yo no dejé de creer”.\n\n4. El escape hacia la verdad\n\n“Un día cualquiera, la fe despertó,\ny un alma valiente por fin me ayudó.\nEra un buen hombre, policía de ley,\nque vio en mis ojos lo que callé.”\n\n“Con él pude huir, volví a respirar,\naunque nadie me quiso escuchar.\nHonorina no soy, yo soy Marcela,\nla madre que al sol más fuerte anhela.”",
       "hasHandwrittenNotes": false,
       "handwrittenNotes": [],
-      "status": "pendiente",
+      "status": "aprobada",
       "editorialNotes": "",
       "changeLog": [
         {
@@ -416,6 +416,11 @@
           "timestamp": "2026-12-18T22:47:57.391Z",
           "action": "edicion_web",
           "summary": "Actualizado: texto impreso"
+        },
+        {
+          "timestamp": "2026-12-18T22:48:04.122Z",
+          "action": "edicion_web",
+          "summary": "Actualizado: estado (pendiente -> aprobada)"
         }
       ]
     },
