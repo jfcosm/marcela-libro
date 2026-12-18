@@ -3,7 +3,7 @@
     "bookTitle": "Marcela",
     "author": "Noelle",
     "createdAt": "2026-12-05T18:29:57.174Z",
-    "updatedAt": "2026-12-18T22:48:12.744Z",
+    "updatedAt": "2026-12-18T22:48:33.325Z",
     "model": "gemini-3.1-flash-lite-preview"
   },
   "pages": [
@@ -466,13 +466,18 @@
       "printedText": "CAPÍTULO 4 - SI NO SOY HORORINA\n\n1.SOLA EN LA BÚSQUEDA\n\nME QUEDÉ SOLA BUSCÁNDOTE, ESTRELLA\nDORMIDA,\nCUANDO TODOS CALLARON, YO SEGUÍ LA\nPARTIDA.\nENTRE SOMBRAS Y DUDAS, SEGUÍ LA VERDAD,\nAUNQUE EL MUNDO DIJERA QUE NO HAY\nCLARIDAD.\n\nTUS HUELLAS BORROSAS, TU RASTRO EN LA\nBRUMA,\nMI PASO INCANSABLE CRUZANDO LA ESPUMA.\nME DIJERON \"NO EXISTE\", ME GRITARON \"NO\nESTÁ\",\nPERO MI ALMA SABÍA QUE ALLÍ VIVIRÁS.\n\nNO ERA LOCURA, ERA PURA INTUICIÓN,\nUNA VOZ SUSURRANDO DESDE EL CORAZÓN.\nY EN CADA RINCÓN, TE VOLVÍ A ENCONTRAR,\nAUNQUE NADIE QUISIERA CONTIGO HABLAR.",
       "hasHandwrittenNotes": false,
       "handwrittenNotes": [],
-      "status": "pendiente",
+      "status": "aprobada",
       "editorialNotes": "",
       "changeLog": [
         {
           "timestamp": "2026-12-05T19:08:18.161Z",
           "action": "ocr_inicial",
           "summary": "Extracción automática inicial (gemini-3.5-flash-lite)"
+        },
+        {
+          "timestamp": "2026-12-18T22:48:33.325Z",
+          "action": "edicion_web",
+          "summary": "Actualizado: estado (pendiente -> aprobada)"
         }
       ]
     },
