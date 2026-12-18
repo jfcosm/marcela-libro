@@ -3,7 +3,7 @@
     "bookTitle": "Marcela",
     "author": "Noelle",
     "createdAt": "2026-12-05T18:29:57.174Z",
-    "updatedAt": "2026-12-18T22:48:33.325Z",
+    "updatedAt": "2026-12-18T22:48:37.543Z",
     "model": "gemini-3.1-flash-lite-preview"
   },
   "pages": [
@@ -463,7 +463,7 @@
       "croppedPhoto": "photos/pages/IMG_2028_left.jpg",
       "side": "left",
       "printedPageNumber": null,
-      "printedText": "CAPÍTULO 4 - SI NO SOY HORORINA\n\n1.SOLA EN LA BÚSQUEDA\n\nME QUEDÉ SOLA BUSCÁNDOTE, ESTRELLA\nDORMIDA,\nCUANDO TODOS CALLARON, YO SEGUÍ LA\nPARTIDA.\nENTRE SOMBRAS Y DUDAS, SEGUÍ LA VERDAD,\nAUNQUE EL MUNDO DIJERA QUE NO HAY\nCLARIDAD.\n\nTUS HUELLAS BORROSAS, TU RASTRO EN LA\nBRUMA,\nMI PASO INCANSABLE CRUZANDO LA ESPUMA.\nME DIJERON \"NO EXISTE\", ME GRITARON \"NO\nESTÁ\",\nPERO MI ALMA SABÍA QUE ALLÍ VIVIRÁS.\n\nNO ERA LOCURA, ERA PURA INTUICIÓN,\nUNA VOZ SUSURRANDO DESDE EL CORAZÓN.\nY EN CADA RINCÓN, TE VOLVÍ A ENCONTRAR,\nAUNQUE NADIE QUISIERA CONTIGO HABLAR.",
+      "printedText": "Capítulo 4 - Si no soy hororina\n\n1.Sola en la búsqueda\n\nMe quedé sola buscándote, estrella\ndormida,\ncuando todos callaron, yo seguí la\npartida.\nEntre sombras y dudas, seguí la verdad,\naunque el mundo dijera que no hay\nclaridad.\n\nTus huellas borrosas, tu rastro en la\nbruma,\nmi paso incansable cruzando la espuma.\nMe dijeron \"no existe\", me gritaron \"no\nestá\",\npero mi alma sabía que allí vivirás.\n\nNo era locura, era pura intuición,\nuna voz susurrando desde el corazón.\nY en cada rincón, te volví a encontrar,\naunque nadie quisiera contigo hablar.",
       "hasHandwrittenNotes": false,
       "handwrittenNotes": [],
       "status": "aprobada",
@@ -478,6 +478,11 @@
           "timestamp": "2026-12-18T22:48:33.325Z",
           "action": "edicion_web",
           "summary": "Actualizado: estado (pendiente -> aprobada)"
+        },
+        {
+          "timestamp": "2026-12-18T22:48:37.543Z",
+          "action": "edicion_web",
+          "summary": "Actualizado: texto impreso"
         }
       ]
     },
